@@ -29,9 +29,13 @@ Copy the full text of [Fog at the Ferry](docs/scenarios/fog-ferry.json). Open **
 
 See the [deployment guide](DEPLOY.md) for the Node server, Docker and Vercel. The [v2.8.0 changelog](CHANGELOG.md) and detailed guides are in Chinese.
 
-## Credits and licenses
+## Acknowledgments
 
-An independent project inspired by [Radio Commander](https://radiocommander.net/). No official affiliation. Historical scenarios use abstract maps, fictional dispatches and game-specific values.
+Special thanks to Bilibili creator [**苏北寒士**](https://space.bilibili.com/93226085) and the creators of [Radio Commander (无线电指挥官)](https://radiocommander.net/) and other games. Your work inspired *Wargame Staff*.
+
+*Wargame Staff* is an independent, unofficial project. Historical scenarios use abstract maps, fictional dispatches and game-specific values.
+
+## Licenses
 
 Project code is available under the [MIT License](LICENSE). Original scenario writing, documentation, gameplay screenshots, the share card and the project’s app icon designs are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [asset credits](ASSETS.md) and [third-party notices](THIRD_PARTY_NOTICES.md) for details.
 

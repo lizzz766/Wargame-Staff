@@ -1,6 +1,6 @@
 # 作品来源与许可
 
-《兵棋参谋》由项目贡献者独立开发。玩法灵感来自 [Radio Commander](https://radiocommander.net/)。本项目与原作没有隶属关系，也未获得原作的官方授权。
+《兵棋参谋》由项目贡献者独立开发。创作灵感来自 bilibili UP 主[苏北寒士](https://space.bilibili.com/93226085)的作品，以及[《无线电指挥官》（Radio Commander）](https://radiocommander.net/)等游戏。本项目与《无线电指挥官》的开发商、发行商没有隶属或授权关系。
 
 ## 两种许可如何区分
 

@@ -54,11 +54,15 @@ npm run dev -- --host 127.0.0.1
 
 首次联网访问生产站点后，浏览器可通过 Service Worker 缓存游戏资源。离线使用需要浏览器支持，且缓存仍在。详见[离线与存档说明](docs/gameplay.md)。
 
+## 致谢
+
+特别感谢 bilibili UP 主 [**苏北寒士**](https://space.bilibili.com/93226085)，以及[《无线电指挥官》（Radio Commander）](https://radiocommander.net/)等游戏的创作者。你们的作品为《兵棋参谋》带来了灵感。
+
+《兵棋参谋》是独立的非官方作品。历史事件经游戏化处理，地图、编制与数值仅供推演。
+
 ## 开发与许可
 
 界面使用 React、TypeScript 和 Zustand。游戏规则在 [src/lib/game](src/lib/game/)，历史战役与教学脚本在 [campaigns](src/lib/game/campaigns/)。站点由 TanStack Start 与 Nitro 提供页面和静态资源。[贡献指南](CONTRIBUTING.md)列出了测试入口和改动注意事项。
-
-玩法受 [Radio Commander](https://radiocommander.net/) 启发。《兵棋参谋》是独立的非官方作品。历史事件经游戏化处理，地图、编制与数值仅供推演。
 
 代码采用 [MIT](LICENSE)，项目原创剧本、文档、实拍截图、分享封面及应用图标设计采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。字形和第三方图标的许可范围见[作品来源](ASSETS.md)与[第三方声明](THIRD_PARTY_NOTICES.md)。
 
