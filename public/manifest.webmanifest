@@ -1,0 +1,19 @@
+{
+  "name": "兵棋参谋",
+  "short_name": "兵棋参谋",
+  "description": "迷雾兵棋。命令走时间。电报一断，部队仍按旧令。",
+  "lang": "zh-CN",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10140f",
+  "theme_color": "#10140f",
+  "icons": [
+    {
+      "src": "/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

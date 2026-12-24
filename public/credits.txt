@@ -1,0 +1,38 @@
+兵棋参谋 · v2.8.0
+Created with Grok
+
+本游戏由兵棋参谋项目贡献者独立制作。玩法灵感来自 Radio Commander。
+本项目与该游戏的开发商、发行商没有隶属或授权关系。
+
+程序代码 © 2026 兵棋参谋 contributors，按 MIT 许可使用。许可全文见下文。
+项目原创的剧本文字、地图编排、说明文字、截图、分享封面及应用图标设计按 CC BY 4.0 许可使用。
+https://creativecommons.org/licenses/by/4.0/
+转载时请署名「兵棋参谋项目贡献者」，保留来源与许可链接，并标明改动。
+历史资料、第三方图标与其他第三方作品的权利归各自权利人。
+封面和应用图标的来源及使用范围见源码中的 ASSETS.md。
+图标字形采用 Noto Serif SC。界面图标来自 Lucide 和 Feather。
+随应用提供的第三方声明见同一站点的 /third-party-licenses.txt。
+
+存档、剧本和日记保存在本机浏览器。分享存档前请检查私人文字和未公开战况。
+
+MIT License
+
+Copyright (c) 2026 兵棋参谋 contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

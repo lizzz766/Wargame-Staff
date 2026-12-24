@@ -1,0 +1,80 @@
+name: Verify game
+on:
+  push:
+    branches: [main, "dev/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Dependency audit (report only)
+        if: always()
+        run: |
+          npm audit --json > audit.json || true
+          node -e 'const a=require("./audit.json"); console.log(JSON.stringify({metadata:a.metadata,vulnerabilities:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,fixAvailable:v.fixAvailable}))},null,2))' || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: audit.json
+          if-no-files-found: ignore
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install isolated browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rc-browser" --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          test -e node_modules/playwright || ln -s "$RUNNER_TEMP/rc-browser/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/rc-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify UI and campaign registration in the production bundle
+        run: |
+          npm run build
+          HOST=127.0.0.1 PORT=8080 node .output/server/index.mjs > /tmp/radio-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs || (cat /tmp/radio-server.log; exit 1)
+      - name: Start game and verify UI
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/radio-vite.log 2>&1 &
+          for i in $(seq 1 90); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs || (cat /tmp/radio-vite.log; exit 1)
+  audit-candidate:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[audit-candidate]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          cp package-lock.json /tmp/old-lock.json
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+          node -e 'const a=require("/tmp/old-lock.json"),b=require("./package-lock.json");console.log("AUDIT_DELTA "+JSON.stringify({package:require("./package.json"),root:{name:b.name,version:b.version,lockfileVersion:b.lockfileVersion,requires:b.requires},changed:Object.fromEntries(Object.entries(b.packages).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(a.packages[k]))),removed:Object.keys(a.packages).filter(k=>!(k in b.packages))}))'
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+          npm audit --audit-level=high || true

@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "title": "雾渡来电",
+  "summary": "东面的两条路都通往渡口。早班船离岸前，请守住白沙渡。第三日北岭来援后，把防线收回柳湾站。你只有两次无线电联络机会，明日才会补足。",
+  "turns": 6,
+  "seed": 2800,
+  "nodes": [
+    { "id": "station", "name": "柳湾站", "x": 155, "y": 320, "terrain": "town", "fort": true },
+    { "id": "ridge", "name": "北岭", "x": 345, "y": 120, "terrain": "pass" },
+    { "id": "ferry", "name": "白沙渡", "x": 450, "y": 320, "terrain": "village" },
+    { "id": "reed", "name": "芦苇荡", "x": 345, "y": 505, "terrain": "plain" },
+    { "id": "kiln", "name": "旧窑", "x": 660, "y": 175, "terrain": "mountain" },
+    { "id": "bank", "name": "石堤", "x": 660, "y": 455, "terrain": "river" },
+    { "id": "east", "name": "东关", "x": 865, "y": 320, "terrain": "city" }
+  ],
+  "edges": [
+    { "from": "station", "to": "ridge", "kind": "road" },
+    { "from": "station", "to": "ferry", "kind": "rail" },
+    { "from": "station", "to": "reed", "kind": "road" },
+    { "from": "ridge", "to": "kiln", "kind": "trail", "cost": 2 },
+    { "from": "ferry", "to": "kiln", "kind": "road" },
+    { "from": "ferry", "to": "bank", "kind": "road" },
+    { "from": "reed", "to": "bank", "kind": "trail" },
+    { "from": "kiln", "to": "east", "kind": "road" },
+    { "from": "bank", "to": "east", "kind": "road" }
+  ],
+  "units": [
+    { "id": "cn-watch", "name": "渡口警备队", "short": "警备队", "faction": "cn", "control": "player", "commander": "顾川", "defaultNode": "ferry", "strength": 52, "quality": 1.05, "cohesion": 88, "commanderStyle": "steady" },
+    { "id": "cn-line", "name": "柳湾守备队", "short": "守备队", "faction": "cn", "control": "player", "commander": "夏平", "defaultNode": "station", "strength": 40, "quality": 1, "cohesion": 83, "commanderStyle": "obedient" },
+    { "id": "cn-aid", "name": "北岭支队", "short": "北岭队", "faction": "cn", "control": "player", "commander": "肖远", "arrivesTurn": 3, "defaultNode": "ridge", "strength": 38, "quality": 1, "cohesion": 82, "commanderStyle": "proactive" },
+    { "id": "jp-east", "name": "灰方先队", "short": "先队", "faction": "jp", "commander": "灰一", "defaultNode": "east", "strength": 48, "quality": 1, "cohesion": 85 },
+    { "id": "jp-next", "name": "灰方后队", "short": "后队", "faction": "jp", "commander": "灰二", "arrivesTurn": 3, "defaultNode": "east", "strength": 42, "quality": 1, "cohesion": 82 }
+  ],
+  "stages": [
+    { "id": "boats", "title": "等候早班船", "first": 1, "goal": "守住白沙渡，保持柳湾站在手。", "objectiveKind": "hold", "objectiveNodes": ["ferry", "station"] },
+    { "id": "last", "title": "末班车", "first": 4, "goal": "守住柳湾站，保全渡口警备队。", "objectiveKind": "survive", "objectiveNodes": ["station"], "keyUnitIds": ["cn-watch"] }
+  ],
+  "plans": [
+    { "id": "north", "title": "旧窑来客", "tasks": [
+      { "id": "advance", "unitId": "jp-east", "from": 1, "kind": "attack", "targetNode": "station", "route": ["east", "kiln", "ferry", "station"] },
+      { "id": "support", "unitId": "jp-next", "from": 3, "kind": "attack", "targetNode": "ferry", "route": ["east", "bank", "ferry"] }
+    ] },
+    { "id": "south", "title": "芦荡夜雨", "tasks": [
+      { "id": "advance", "unitId": "jp-east", "from": 1, "kind": "attack", "targetNode": "station", "route": ["east", "bank", "reed", "station"] },
+      { "id": "support", "unitId": "jp-next", "from": 3, "kind": "attack", "targetNode": "ferry", "route": ["east", "kiln", "ferry"] }
+    ] }
+  ],
+  "sectors": [
+    { "id": "west", "title": "柳湾沿线", "nodes": ["station", "ridge", "reed"] },
+    { "id": "eastbank", "title": "渡口以东", "nodes": ["ferry", "kiln", "bank", "east"] }
+  ],
+  "rules": { "radioQuota": 2, "encirclementBonus": true },
+  "events": [
+    { "turn": 2, "title": "背面的一行铅笔字", "body": "昨夜渡船带回一张车票，背面写着「旧窑有灯」。票根上的日期却是前天。" },
+    { "turn": 4, "title": "汽笛过江", "body": "渡船已靠西岸。柳湾站长问，末班车要给警备队留几节车厢？" }
+  ],
+  "character": { "name": "报务员阿棠", "bio": "阿棠在每封电报上都写两个时间，一个是落笔时刻，一个是收到时刻。" },
+  "decision": { "title": "留一页底稿", "body": "是否把第一天对来路的判断放进值班档案？", "yes": "夹入值班簿", "no": "留在私人笔记里" }
+}
